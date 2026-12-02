@@ -568,7 +568,7 @@ def fetch_shinhan() -> list[dict]:
                 credit_rating=rating,
                 credit_rating_source=rating_source,
                 note=(
-                    "공식 페이지 고시 표가 오래됐다(2026.02.02 기준). 실제 적용 금리는 신한 SOL증권 앱에서 확인해야 한다."
+                    "공식 페이지 고시 표가 오래됐다(2026.02.02 기준, 2026-12-03 재확인). 실제 적용 금리는 신한 SOL증권 앱에서 확인해야 한다."
                     if as_of and as_of < "2026-06-01"
                     else None
                 ),
