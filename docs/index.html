@@ -518,9 +518,12 @@
   function audienceOf(item) {
     var c = String(item.condition || "");
     if (c.indexOf("개인·법인") >= 0) return "both";
-    if (/^개인/.test(c)) return "individual";
-    if (/^법인/.test(c)) return "corporate";
-    return "both";
+    var hasInd = c.indexOf("개인") >= 0;
+    var hasCorp = c.indexOf("법인") >= 0;
+    if (hasInd && hasCorp) return "both";
+    if (hasInd) return "individual";
+    if (hasCorp) return "corporate";
+    return "both"; /* 고객군이 조건문에 없으면 둘 다로 취급 */
   }
   function audHas(item, who) {
     var a = audienceOf(item);
