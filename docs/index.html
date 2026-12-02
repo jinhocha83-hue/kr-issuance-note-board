@@ -710,9 +710,9 @@
       best[col.key] = max;
     });
 
-    var html = "<thead><tr>";
+    var html = '<thead><tr><th scope="col" class="mbroker">증권사<span class="thsub">기준일</span></th>';
     cols.forEach(function (col) {
-      html += '<th scope="col"' + (col.key === "rating" ? ' class="mbroker"' : "") + ">" +
+      html += '<th scope="col">' +
         esc(col.label) + (col.sub ? '<span class="thsub">' + esc(col.sub) + "</span>" : "") + "</th>";
     });
     html += "</tr></thead><tbody>";
