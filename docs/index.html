@@ -514,8 +514,9 @@
     { id: "usd", label: "💵 외화(USD)", toastMsg: "외화(USD) 상품만" }
   ];
 
-  /* 정렬 우선순위: 0 = 1년 일반(약정식), 1 = 수시형/CMA·수시형, 2 = 나머지 */
+  /* 정렬 우선순위: 0 = 1년 일반(약정식), 1 = 수시형/CMA·수시형, 2 = 나머지(외화 USD 포함) */
   function priorityRank(i) {
+    if (i.currency !== "KRW") return 2;
     if (i.type === "약정식" && i.term === "1년") return 0;
     if (i.type === "수시형/CMA" || i.type === "수시형") return 1;
     return 2;
