@@ -60,6 +60,10 @@
     text-align:center; padding:8px 5px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); white-space:nowrap;
   }
   .mx thead th .thsub{display:block; font-size:9px; color:#94a3b8; font-weight:600; margin-top:1px}
+  /* 1년 약정·수시·CMA 우선 배치 열 강조 */
+  .mx thead th.lead{background:#eff6ff; color:#1d4ed8; box-shadow:inset 0 3px 0 var(--blue)}
+  .mx thead th.lead .thsub{color:#7ea6f7}
+  .mx tbody td.lead:not(.na):not(.best){background:#fbfdff}
   .mx thead th.mbroker{text-align:left; padding-left:12px}
   .mx tbody th, .mx tbody td{padding:0; border-bottom:1px solid #eef2f7; text-align:center; vertical-align:middle}
   .mx tbody tr:last-child th, .mx tbody tr:last-child td{border-bottom:0}
@@ -337,7 +341,7 @@
     <div class="mhead">
       <div>
         <h2>9개 증권사 × 기간 한눈 비교 <span class="tag">핵심</span></h2>
-        <p class="mdesc">원화 · <strong>개인</strong> 기준 최고 금리 · <strong id="matrixBasisTxt">세전</strong> · 행을 누르면 그 증권사로, 칸을 누르면 기간까지 아래 표가 필터링됩니다</p>
+        <p class="mdesc">원화 · <strong>개인</strong> 기준 최고 금리 · <strong id="matrixBasisTxt">세전</strong> · <strong>1년 약정</strong>과 <strong>수시·CMA</strong>부터 왼쪽에 배치 · 행을 누르면 그 증권사로, 칸을 누르면 기간까지 아래 표가 필터링됩니다</p>
       </div>
       <div class="seg" data-role="basis" role="group" aria-label="표시 금리 기준">
         <button type="button" data-basis="gross" aria-pressed="true">세전</button>
@@ -350,6 +354,7 @@
     </div>
     <div class="mfoot">
       <span><span class="star">★</span> <b>기간별 최고</b></span>
+      <span><b>1년 · 수시·CMA</b> 우선 배치</span>
       <span><span class="warn">⚠</span> 고시 기준일 3개월 이상 경과</span>
       <span><b>웹 미공개·앱 전용</b> = 공식 웹 금리표 없음(회색 <i>보도</i> 값은 언론 보도, 계산·최고 표시 제외)</span>
       <span class="long"><b>적립식</b> = 월 납입 기준 금리</span>
@@ -373,6 +378,7 @@
       <div class="seg" id="customerSeg" role="group" aria-label="고객군"></div>
       <label class="sort-wrap">정렬
         <select id="sortSelect" class="chip">
+          <option value="priority">🏆 1년 약정·CMA 우선</option>
           <option value="rate-desc">금리 높은 순</option>
           <option value="rate-asc">금리 낮은 순</option>
           <option value="broker">증권사 순</option>
@@ -410,7 +416,7 @@
       <div class="theadtools">
         <span class="count" id="rowCount">-</span>
         <div class="seg viewseg" data-role="view" role="group" aria-label="보기 방식">
-          <button type="button" data-view="list" aria-pressed="true">금리순 목록</button>
+          <button type="button" data-view="list" aria-pressed="true">상품 목록</button>
           <button type="button" data-view="broker" aria-pressed="false">증권사별 분류</button>
         </div>
       </div>
@@ -474,13 +480,14 @@
   var CURRENCIES = [["ALL", "전체"], ["KRW", "원화 KRW"], ["USD", "외화 USD"]];
   var CUSTOMERS = [["individual", "개인"], ["corporate", "법인"], ["all", "전체"]];
 
+  /* 열 순서: 1년 약정·수시·CMA를 신용등급 바로 뒤(왼쪽)에 우선 배치 */
   var MATRIX_COLS = [
     { key: "rating", label: "신용등급", kind: "rating" },
-    { key: "수시", label: "수시·CMA", sub: "1~365일", kind: "rate", term: "수시", types: ["수시형/CMA", "수시형"] },
+    { key: "1년", label: "1년", sub: "일반", kind: "rate", term: "1년", types: ["약정식"], lead: true },
+    { key: "수시", label: "수시·CMA", sub: "1~365일", kind: "rate", term: "수시", types: ["수시형/CMA", "수시형"], lead: true },
     { key: "3개월", label: "3개월", sub: "일반", kind: "rate", term: "3개월", types: ["약정식"] },
     { key: "6개월", label: "6개월", sub: "일반", kind: "rate", term: "6개월", types: ["약정식"] },
     { key: "9개월", label: "9개월", sub: "일반", kind: "rate", term: "9개월", types: ["약정식"] },
-    { key: "1년", label: "1년", sub: "일반", kind: "rate", term: "1년", types: ["약정식"] },
     { key: "적립식", label: "적립식", sub: "월납입", kind: "rate", term: "적립식(1년)", types: ["적립식"] },
     { key: "특판", label: "특판 최고", sub: "기간무관", kind: "special", types: ["특판"] }
   ];
@@ -500,11 +507,23 @@
 
   var PRESETS = [
     { id: "overview", label: "📌 한눈 비교 + 전체", toastMsg: "전체 상품 · 매트릭스로 이동" },
+    { id: "core", label: "🎯 1년 약정 + 수시·CMA", toastMsg: "1년 약정과 수시·CMA만 모아봅니다" },
     { id: "special", label: "🔥 특판 모아보기", toastMsg: "특판만 모아봅니다" },
     { id: "year1", label: "🏆 일반 1년물 비교", toastMsg: "일반(약정식) 1년물 비교" },
     { id: "cash", label: "💧 수시·CMA", toastMsg: "수시·CMA 상품만" },
     { id: "usd", label: "💵 외화(USD)", toastMsg: "외화(USD) 상품만" }
   ];
+
+  /* 정렬 우선순위: 0 = 1년 일반(약정식), 1 = 수시형/CMA·수시형, 2 = 나머지 */
+  function priorityRank(i) {
+    if (i.type === "약정식" && i.term === "1년") return 0;
+    if (i.type === "수시형/CMA" || i.type === "수시형") return 1;
+    return 2;
+  }
+  function isCoreItem(i) { return priorityRank(i) < 2; }
+  function rateOrMin(i) {
+    return (i.rate === null || i.rate === undefined) ? -1 : i.rate;
+  }
 
   var state = {
     brokers: new Set(),
@@ -513,7 +532,8 @@
     term: "전체",
     customer: "individual",
     basis: "gross",
-    sort: "rate-desc",
+    sort: "priority",
+    core: false,
     principalMan: 1000,
     search: "",
     preset: "overview",
@@ -609,11 +629,19 @@
       }
       if (state.currency !== "ALL" && i.currency !== state.currency) return false;
       if (state.term !== "전체" && i.term !== state.term) return false;
+      if (state.core && !isCoreItem(i)) return false;
       return matchesQuery(i, q);
     });
 
     var dir = state.sort === "rate-asc" ? 1 : -1;
     out.sort(function (a, b) {
+      if (state.sort === "priority") {
+        var ap = priorityRank(a), bp = priorityRank(b);
+        if (ap !== bp) return ap - bp;
+        var arp = rateOrMin(a), brp = rateOrMin(b);
+        if (arp !== brp) return brp - arp; /* 그룹 안에서는 세전 금리 높은 순, 미고시는 맨 뒤 */
+        return data.broker_order.indexOf(a.broker) - data.broker_order.indexOf(b.broker);
+      }
       if (state.sort === "broker") {
         var ai = data.broker_order.indexOf(a.broker), bi = data.broker_order.indexOf(b.broker);
         if (ai !== bi) return ai - bi;
@@ -699,7 +727,10 @@
   }
 
   function cellButton(broker, colKey, title, inner, extraClass) {
-    return '<td class="mcell ' + (extraClass || "") + '">' +
+    var cls = extraClass || "";
+    var c = findCol(colKey);
+    if (c && c.lead) cls = cls ? cls + " lead" : "lead";
+    return '<td class="mcell ' + cls + '">' +
       '<button type="button" class="mbtn" data-broker="' + esc(broker) + '" data-col="' + esc(colKey) +
       '" title="' + esc(title) + '">' + inner + '</button></td>';
   }
@@ -755,7 +786,7 @@
 
     var html = '<thead><tr><th scope="col" class="mbroker">증권사<span class="thsub">기준일</span></th>';
     cols.forEach(function (col) {
-      html += '<th scope="col">' +
+      html += '<th scope="col"' + (col.lead ? ' class="lead"' : "") + '>' +
         esc(col.label) + (col.sub ? '<span class="thsub">' + esc(col.sub) + "</span>" : "") + "</th>";
     });
     html += "</tr></thead><tbody>";
@@ -810,6 +841,7 @@
     state.search = "";
     $("searchInput").value = "";
     state.preset = null;
+    state.core = false;
     renderAll();
     scrollToEl("tableCard");
     toast(shortBroker(broker) + " 상품만 표시");
@@ -838,6 +870,7 @@
       state.term = col.term;
     }
     state.preset = null;
+    state.core = false;
     renderAll();
     scrollToEl("tableCard");
 
@@ -893,6 +926,7 @@
         else if (state.brokers.has(b)) state.brokers.delete(b);
         else state.brokers.add(b);
         state.preset = null;
+        state.core = false;
         renderAll();
       });
     });
@@ -912,6 +946,7 @@
       btn.addEventListener("click", function () {
         state.type = t;
         state.preset = null;
+        state.core = false;
         renderAll();
       });
       row.appendChild(btn);
@@ -930,6 +965,7 @@
       btn.addEventListener("click", function () {
         state.currency = pair[0];
         state.preset = null;
+        state.core = false;
         renderAll();
       });
       row.appendChild(btn);
@@ -949,6 +985,7 @@
       btn.addEventListener("click", function () {
         state.term = t;
         state.preset = null;
+        state.core = false;
         renderAll();
       });
       row.appendChild(btn);
@@ -966,6 +1003,7 @@
       b.addEventListener("click", function () {
         state.customer = pair[0];
         state.preset = null;
+        state.core = false;
         renderAll();
       });
       seg.appendChild(b);
@@ -1038,7 +1076,7 @@
       filteredItems().forEach(function (i) { seen[i.broker] = 1; });
       toast("증권사별 분류 — " + Object.keys(seen).length + "개 증권사로 묶어 표시");
     } else {
-      toast("금리순 목록으로 표시");
+      toast("목록으로 표시");
     }
   }
 
@@ -1051,19 +1089,22 @@
     $("searchClear").hidden = true;
     if (id === "overview") {
       state.type = "전체"; state.currency = "ALL"; state.term = "전체";
-      state.customer = "individual"; state.sort = "rate-desc";
+      state.customer = "individual"; state.sort = "priority"; state.core = false;
+    } else if (id === "core") {
+      state.type = "전체"; state.currency = "KRW"; state.term = "전체";
+      state.customer = "individual"; state.sort = "priority"; state.core = true;
     } else if (id === "special") {
       state.type = "특판"; state.currency = "KRW"; state.term = "전체";
-      state.customer = "individual"; state.sort = "rate-desc";
+      state.customer = "individual"; state.sort = "rate-desc"; state.core = false;
     } else if (id === "year1") {
       state.type = "약정식"; state.currency = "KRW"; state.term = "1년";
-      state.customer = "individual"; state.sort = "rate-desc";
+      state.customer = "individual"; state.sort = "rate-desc"; state.core = false;
     } else if (id === "cash") {
       state.type = "수시형/CMA"; state.currency = "KRW"; state.term = "수시";
-      state.customer = "individual"; state.sort = "rate-desc";
+      state.customer = "individual"; state.sort = "rate-desc"; state.core = false;
     } else if (id === "usd") {
       state.type = "전체"; state.currency = "USD"; state.term = "전체";
-      state.customer = "all"; state.sort = "rate-desc";
+      state.customer = "all"; state.sort = "rate-desc"; state.core = false;
     }
     renderAll();
     if (id === "overview") {
@@ -1086,6 +1127,7 @@
   /* ---------------- summary ---------------- */
   function activeFilters() {
     var parts = [];
+    if (state.core) parts.push({ k: "core", label: "🎯 1년 약정 + 수시·CMA" });
     if (state.brokers.size) {
       parts.push({ k: "brokers", label: "증권사 " + Array.from(state.brokers).map(shortBroker).join("·") });
     }
@@ -1105,7 +1147,7 @@
 
     var row = $("summaryRow");
     if (!parts.length) {
-      row.innerHTML = '<span class="lab">필터</span><span>없음 — 9개 증권사 전체 · 개인 기준</span>';
+      row.innerHTML = '<span class="lab">필터</span><span>없음 — 9개 증권사 전체 · 개인 기준 · 1년 약정·CMA 우선</span>';
       return;
     }
     row.innerHTML = '<span class="lab">필터</span>' +
@@ -1149,6 +1191,13 @@
   function rowComparator() {
     var dir = state.sort === "rate-asc" ? 1 : -1;
     return function (a, b) {
+      if (state.sort === "priority") {
+        var ap = priorityRank(a), bp = priorityRank(b);
+        if (ap !== bp) return ap - bp;
+        var arp = rateOrMin(a), brp = rateOrMin(b);
+        if (arp !== brp) return brp - arp;
+        return data.broker_order.indexOf(a.broker) - data.broker_order.indexOf(b.broker);
+      }
       if (state.sort === "broker") {
         var ai = data.broker_order.indexOf(a.broker), bi = data.broker_order.indexOf(b.broker);
         if (ai !== bi) return ai - bi;
@@ -1422,6 +1471,7 @@
       state.search = e.target.value.trim();
       $("searchClear").hidden = !e.target.value;
       state.preset = null;
+      state.core = false;
       renderAll();
     });
     $("searchClear").addEventListener("click", function () {
@@ -1429,6 +1479,7 @@
       state.search = "";
       $("searchClear").hidden = true;
       state.preset = null;
+      state.core = false;
       renderAll();
       search.focus();
     });
