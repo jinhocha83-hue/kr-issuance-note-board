@@ -654,7 +654,7 @@ def fetch_meritz() -> list[dict]:
             source_url=page_url,
             credit_rating=rating,
             credit_rating_source=rating_source,
-            note="가입기간 2026.11.23~한도 소진 시. 일반 수익률은 앱에서만 확인된다.",
+            note="가입기간 2026.11.23~한도 소진 시. 일반 수시·약정 수익률은 당사 홈페이지 발행어음 소개에 고시되며(해외 IP 차단으로 보완값 병합), 이 특판은 MOUM 이벤트 페이지 고시다.",
         )
     ]
 
@@ -732,16 +732,50 @@ def collect() -> tuple[list[dict], dict]:
                 item.setdefault("fetch_mode", MODE[broker])
                 item["status"] = "direct"
                 item["status_label"] = "직접 수집"
+
+            # 직접 수집이 성공한 증권사라도, 그 페이지에 없는 항목(예: 일반 금리표)은
+            # merge=append 보완값으로 함께 붙인다. 값이 겹치면 직접 수집을 우선한다.
+            seen_ids = {i.get("id") for i in fetched}
+            appended: list[dict] = []
+            for raw in overrides:
+                if raw.get("broker") != broker or raw.get("merge") != "append":
+                    continue
+                item = dict(raw)
+                item.pop("merge", None)
+                item["fetch_mode"] = "browser_override"
+                item["status"] = "override"
+                item["status_label"] = "보완값(공식 확인)"
+                item["checked_at"] = CHECKED_AT
+                item.setdefault("after_tax_rate", None)
+                if item.get("rate") is not None:
+                    item["after_tax_rate"] = round(float(item["rate"]) * (1 - TAX_RATE), 3)
+                item["id"] = re.sub(
+                    r"[^0-9A-Za-z가-힣]+",
+                    "-",
+                    f"{item['broker']}-{item['currency']}-{item['type']}-{item['term']}-{item.get('term_detail', '')}",
+                ).strip("-")
+                if item["id"] in seen_ids:
+                    continue
+                seen_ids.add(item["id"])
+                appended.append(item)
+            fetched.extend(appended)
             items.extend(fetched)
             status[broker] = {
-                "status": "direct",
-                "label": "직접 수집",
+                "status": "mixed" if appended else "direct",
+                "label": "직접 수집" if not appended else "직접 수집 + 보완값",
                 "fetch_mode": MODE[broker],
-                "message": None,
+                "message": (
+                    None
+                    if not appended
+                    else f"직접 수집 {len(fetched) - len(appended)}건 + 보완값 {len(appended)}건"
+                ),
                 "item_count": len(fetched),
                 "as_of": max((i["as_of"] for i in fetched if i.get("as_of")), default=None),
             }
-            print(f"[OK] {broker}: {len(fetched)}건 직접 수집")
+            print(
+                f"[OK] {broker}: {len(fetched) - len(appended)}건 직접 수집"
+                + (f" + 보완값 {len(appended)}건" if appended else "")
+            )
         except Exception as exc:  # noqa: BLE001 - 어떤 실패든 보완/캐시로 넘긴다
             override_items = [dict(i) for i in overrides if i.get("broker") == broker]
             if override_items:
@@ -849,6 +883,7 @@ def main() -> int:
 
     direct = [b for b, v in status.items() if v["status"] == "direct"]
     override = [b for b, v in status.items() if v["status"] == "override"]
+    mixed = [b for b, v in status.items() if v["status"] == "mixed"]
     cache = [b for b, v in status.items() if v["status"] == "cache"]
     missing = [b for b, v in status.items() if v["status"] == "unavailable"]
 
@@ -856,6 +891,7 @@ def main() -> int:
     print(f"총 {payload['count']}건 (금리 확인 {payload['rated_count']}건) → {RATES_FILE}")
     print(f"직접 수집 {len(direct)}곳: {', '.join(direct) or '-'}")
     print(f"보완값 {len(override)}곳: {', '.join(override) or '-'}")
+    print(f"직접+보완 {len(mixed)}곳: {', '.join(mixed) or '-'}")
     print(f"직전 값 유지 {len(cache)}곳: {', '.join(cache) or '-'}")
     print(f"확인 불가 {len(missing)}곳: {', '.join(missing) or '-'}")
     print(f"기준일 범위: {payload['as_of_min']} ~ {payload['as_of_max']}")
