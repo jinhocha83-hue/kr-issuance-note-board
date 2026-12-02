@@ -481,7 +481,7 @@
       } else if (int.kind === "usd") {
         intCell = '<span class="interest" style="color:#94a3b8">USD 상품<small>환율·통화 환산 별도</small></span>';
       } else {
-        var basisLabel = item.type === "수시형" || item.type === "수시형/CMA"
+        var basisLabel = i.type === "수시형" || i.type === "수시형/CMA"
           ? "세후 · 1개월 예치 가정"
           : "세후 · " + int.months + "개월 단리";
         intCell = '<span class="interest">' + fmtWon(int.value) + '<small>' + basisLabel + '</small></span>';
