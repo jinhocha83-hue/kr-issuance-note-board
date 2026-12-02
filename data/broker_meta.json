@@ -1,0 +1,89 @@
+{
+  "checked_at": "2026-12-02",
+  "brokers": {
+    "한국투자증권": {
+      "group": "기존",
+      "homepage": "https://securities.koreainvestment.com/",
+      "official_rate_url": "https://securities.koreainvestment.com/main/banking/product/TFBAK300000.jsp",
+      "credit_rating": null,
+      "credit_rating_source": null,
+      "collect_mode": "blocked_overseas",
+      "note": "공식 홈페이지가 해외 IP 접속을 차단한다(403 '해외 접속 제한 안내'). GitHub Actions 러너(해외)에서도 수집 불가 → data/official_overrides.json 사용."
+    },
+    "미래에셋증권": {
+      "group": "기존",
+      "homepage": "https://securities.miraeasset.com/",
+      "official_rate_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
+      "rate_api_url": "https://securities.miraeasset.com/hks/hks3000/a15.json",
+      "credit_rating": "AA",
+      "credit_rating_source": "한국신용평가 2026.06.01",
+      "collect_mode": "actions_direct",
+      "note": "상품안내 화면이 쓰는 JSON(a15.json)에서 원화 개인·법인, 외화(USD) 수익률과 기준일을 직접 받는다."
+    },
+    "NH투자증권": {
+      "group": "기존",
+      "homepage": "https://www.nhsec.com/",
+      "official_rate_url": "https://m.nhsec.com/finance/bond/bond/noteView?pdCd=NHKRNPA001&pdGb=02",
+      "credit_rating": "AA+",
+      "credit_rating_source": "한국기업평가 2026.03.25",
+      "collect_mode": "browser_override",
+      "note": "금리표가 commonTr.json(H5264) AJAX로만 내려와 requests로는 빈 응답 → 공식 페이지에서 확인한 값을 official_overrides.json에 둔다."
+    },
+    "KB증권": {
+      "group": "기존",
+      "homepage": "https://www.kbsec.com/",
+      "official_rate_url": "https://www.kbsec.com/go.able?linkcd=m01090000",
+      "rate_api_url": "https://www.kbsec.com/ndataweb/json/main/rate_manage.json",
+      "credit_rating": "AA+",
+      "credit_rating_source": "한국신용평가 2026.06.01",
+      "collect_mode": "actions_direct",
+      "note": "상품안내 화면이 쓰는 rate_manage.json의 kbaK*** 키를 표 열에 매핑해 직접 파싱한다."
+    },
+    "키움증권": {
+      "group": "신규",
+      "homepage": "https://www.kiwoom.com/",
+      "official_rate_url": "https://www.kiwoom.com/",
+      "credit_rating": "AA",
+      "credit_rating_source": "한국신용평가 2026.06.30",
+      "collect_mode": "browser_override",
+      "note": "일반 발행어음 금리표를 웹에 고시하지 않고 앱(영웅문S#)에서만 노출한다. 신용등급은 키움증권 공식 이벤트 페이지 표기 기준."
+    },
+    "신한투자증권": {
+      "group": "신규",
+      "homepage": "https://www.shinhansec.com/",
+      "official_rate_url": "https://www.shinhansec.com/siw/wealth-management/bond-rp/580304/view.do",
+      "credit_rating": "AA0",
+      "credit_rating_source": "한국신용평가 2026.06.25",
+      "collect_mode": "actions_direct",
+      "note": "공식 가이드 페이지의 고시 표가 2026.02.02자로 멈춰 있어(2026.09.01 심사필) 실제 적용 금리와 차이가 클 수 있다."
+    },
+    "하나증권": {
+      "group": "신규",
+      "homepage": "https://www.hanaw.com/",
+      "official_rate_url": "https://www.hanaw.com/main/finance/drownBill/NS_010100_P1.cmd",
+      "rate_page_url": "https://www.hanaw.com/main/finance/drownBill/NS_010100_P1S1.cmd",
+      "credit_rating": "AA",
+      "credit_rating_source": "한국신용평가·한국기업평가 2026.03.27",
+      "collect_mode": "actions_direct",
+      "note": "발행어음 안내 iframe(NS_010100_P1S1.cmd)의 원화 금리표를 직접 파싱한다."
+    },
+    "삼성증권": {
+      "group": "신규",
+      "homepage": "https://www.samsungpop.com/",
+      "official_rate_url": "https://onestopsamsungpop.co.kr/event/issued-note/",
+      "credit_rating": "AA+",
+      "credit_rating_source": "NICE신용평가 2026.01.23",
+      "collect_mode": "actions_direct",
+      "note": "일반(수시·약정·적립) 수익률은 mPOP 앱에서만 고시. 공개 페이지에서는 특판 수익률만 확인된다."
+    },
+    "메리츠증권": {
+      "group": "신규",
+      "homepage": "https://moumevent.com/",
+      "official_rate_url": "https://moumevent.com/issuednote",
+      "credit_rating": "AA",
+      "credit_rating_source": "한국신용평가 2026.03.20",
+      "collect_mode": "actions_direct",
+      "note": "MOUM 특판 발행어음 안내 페이지만 공개. 일반 수익률은 앱에서만 확인된다."
+    }
+  }
+}

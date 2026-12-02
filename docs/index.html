@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>국내 9개 증권사 발행어음 금리 비교 보드</title>
+<meta name="description" content="국내 발행어음 사업자 9개 증권사의 공식 고시 금리를 세전·세후(15.4%)로 비교하는 보드" />
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --blue:#1d4ed8; --blue-weak:#eff6ff; --red:#dc2626; --green:#0f766e;
+    --amber:#b45309; --amber-weak:#fffbeb; --slate-weak:#f1f5f9;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.45;
+  }
+  .wrap{max-width:1240px; margin:0 auto; padding:20px 18px 48px}
+  header.top{display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start; justify-content:space-between; margin-bottom:16px}
+  h1{font-size:22px; margin:0 0 6px; letter-spacing:-0.02em}
+  .sub{font-size:13px; color:var(--muted)}
+  .sub strong{color:#334155; font-weight:600}
+  .top-actions{display:flex; flex-wrap:wrap; gap:8px}
+  button{font-family:inherit; cursor:pointer}
+  .btn{
+    border:1px solid #cbd5e1; background:#fff; color:#334155; border-radius:10px;
+    padding:8px 12px; font-size:12.5px; font-weight:600; transition:.15s;
+  }
+  .btn:hover{background:#f8fafc}
+  .btn.primary{background:var(--ink); border-color:var(--ink); color:#fff}
+  .btn.primary:hover{background:#1e293b}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .panel{padding:14px 16px; display:grid; gap:12px}
+  .filter-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  .filter-label{font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:.02em; min-width:44px}
+  .chip{
+    border:1px solid #dbe3ee; background:#fff; color:#475569; border-radius:999px;
+    padding:6px 12px; font-size:12.5px; font-weight:600; transition:.15s; white-space:nowrap;
+  }
+  .chip:hover{border-color:#94a3b8}
+  .chip[aria-pressed="true"]{background:var(--blue); border-color:var(--blue); color:#fff}
+  .chip .dot{display:inline-block; width:6px; height:6px; border-radius:50%; background:#cbd5e1; margin-right:6px; vertical-align:middle}
+  .chip[aria-pressed="true"] .dot{background:#bfdbfe}
+  .seg{display:inline-flex; border:1px solid #dbe3ee; border-radius:10px; overflow:hidden; background:#fff}
+  .seg button{border:0; background:transparent; padding:7px 13px; font-size:12.5px; font-weight:700; color:#64748b}
+  .seg button[aria-pressed="true"]{background:var(--blue-weak); color:var(--blue)}
+  .calc{
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px 14px;
+    background:linear-gradient(180deg,#f8fbff,#f1f6ff); border:1px solid #dbeafe; border-radius:12px;
+  }
+  .calc label{font-size:12.5px; font-weight:700; color:#1e3a8a}
+  .calc input{
+    width:120px; padding:7px 10px; border:1px solid #bfdbfe; border-radius:8px;
+    font-size:13px; font-weight:700; text-align:right; color:#1e3a8a; background:#fff;
+  }
+  .calc .hint{font-size:11.5px; color:#3b82f6}
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:14px 0}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+  .stat .k{font-size:11.5px; color:var(--muted); font-weight:600}
+  .stat .v{font-size:18px; font-weight:800; letter-spacing:-0.02em; margin-top:2px}
+  .stat .v small{font-size:11.5px; font-weight:600; color:var(--muted)}
+  .tablecard{overflow:hidden}
+  .tablehead{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--line); background:#fbfcfe}
+  .tablehead h2{font-size:13.5px; margin:0}
+  .count{font-size:12px; color:var(--muted)}
+  .table-scroll{overflow-x:auto}
+  table{width:100%; border-collapse:collapse; min-width:1020px}
+  thead th{
+    position:sticky; top:0; background:#f8fafc; z-index:1;
+    font-size:11.5px; color:#475569; text-align:left; font-weight:700;
+    padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap;
+  }
+  tbody td{padding:11px 12px; border-bottom:1px solid #eef2f7; font-size:12.8px; vertical-align:top}
+  tbody tr:hover{background:#fafcff}
+  .broker{font-weight:800; font-size:13px; white-space:nowrap}
+  .broker .grp{display:inline-block; margin-left:6px; font-size:10px; font-weight:700; color:#64748b; background:var(--slate-weak); border-radius:4px; padding:1px 5px; vertical-align:middle}
+  .rating{display:inline-block; font-size:11px; font-weight:700; color:#334155; background:#f1f5f9; border:1px solid #dbe3ee; border-radius:6px; padding:1px 6px}
+  .badge{display:inline-block; font-size:11px; font-weight:700; border-radius:6px; padding:2px 7px; background:#eef2ff; color:#3730a3; white-space:nowrap}
+  .badge.special{background:#fef2f2; color:#b91c1c}
+  .badge.inst{background:#f0fdf4; color:#166534}
+  .badge.usd{background:#f5f3ff; color:#5b21b6}
+  .term{font-weight:700; white-space:nowrap}
+  .term small{display:block; font-weight:500; color:var(--muted); font-size:11px; margin-top:1px}
+  .rate{font-weight:800; font-size:14px; color:var(--red); white-space:nowrap; font-variant-numeric:tabular-nums}
+  .rate.net{color:var(--green)}
+  .rate.na{color:#94a3b8; font-weight:700; font-size:12.5px}
+  .interest{font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .interest small{display:block; font-weight:500; color:var(--muted); font-size:11px}
+  .cond{font-size:12px; color:#334155; max-width:250px}
+  .cond .note{display:block; color:var(--amber); font-size:11.5px; margin-top:3px}
+  .early{font-size:11.5px; color:var(--muted); max-width:190px}
+  .asof{white-space:nowrap; font-size:12px; color:#334155; font-variant-numeric:tabular-nums}
+  .status{display:inline-block; font-size:10.5px; font-weight:700; border-radius:999px; padding:2px 7px; margin-top:4px}
+  .status.direct{background:#ecfdf5; color:#047857}
+  .status.override{background:#eff6ff; color:#1d4ed8}
+  .status.cache{background:#fffbeb; color:#b45309}
+  .status.unavailable{background:#fef2f2; color:#b91c1c}
+  .src a{color:var(--blue); font-size:12px; font-weight:600; text-decoration:none}
+  .src a:hover{text-decoration:underline}
+  .empty{padding:36px 16px; text-align:center; color:var(--muted); font-size:13px}
+  .legend{display:flex; flex-wrap:wrap; gap:14px; padding:12px 16px; border-top:1px solid var(--line); background:#fbfcfe; font-size:11.5px; color:var(--muted)}
+  .legend span{display:inline-flex; align-items:center; gap:6px}
+  .note-box{margin-top:14px; padding:14px 16px; font-size:12px; color:#475569; background:#fff; border:1px solid var(--line); border-left:4px solid #93c5fd; border-radius:10px; line-height:1.6}
+  .note-box ul{margin:6px 0 0; padding-left:18px}
+  footer{margin-top:18px; font-size:11.5px; color:var(--muted); line-height:1.7}
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px);
+    background:var(--ink); color:#fff; font-size:12.5px; font-weight:600;
+    padding:10px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:.25s; z-index:50;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  @media (max-width:640px){
+    .wrap{padding:16px 12px 40px}
+    h1{font-size:19px}
+    .filter-label{min-width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>국내 9개 증권사 발행어음 금리 비교 보드</h1>
+      <div class="sub">
+        공식 고시 기준일 <strong id="asOfRange">-</strong>
+        · 갱신 <strong id="updatedAt">-</strong>
+        · <span id="totalCount">-</span>개 상품
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="copyBtn" type="button">📋 요약 복사</button>
+      <button class="btn" id="reloadBtn" type="button">↻ 새로고침</button>
+    </div>
+  </header>
+
+  <section class="card panel" aria-label="필터">
+    <div class="filter-row" id="brokerRow">
+      <span class="filter-label">증권사</span>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">유형</span>
+      <div id="typeRow" style="display:flex; flex-wrap:wrap; gap:8px"></div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">통화</span>
+      <div id="currencyRow" style="display:flex; flex-wrap:wrap; gap:8px"></div>
+      <span class="filter-label" style="margin-left:6px">기간</span>
+      <div id="termRow" style="display:flex; flex-wrap:wrap; gap:8px"></div>
+    </div>
+    <div class="filter-row" style="justify-content:space-between">
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+        <span class="filter-label">표시 금리</span>
+        <div class="seg" id="basisSeg">
+          <button type="button" data-basis="gross" aria-pressed="true">세전</button>
+          <button type="button" data-basis="net" aria-pressed="false">세후 15.4%</button>
+        </div>
+        <span class="filter-label" style="margin-left:6px">정렬</span>
+        <select id="sortSelect" class="chip" style="border-radius:10px">
+          <option value="rate-desc">금리 높은 순</option>
+          <option value="rate-asc">금리 낮은 순</option>
+          <option value="broker">증권사 순</option>
+          <option value="term">기간 순</option>
+        </select>
+      </div>
+    </div>
+    <div class="calc">
+      <label for="principal">투자금액</label>
+      <input id="principal" type="number" min="0" step="100" value="1000" inputmode="numeric" />
+      <span style="font-size:12.5px; font-weight:700; color:#1e3a8a">만원</span>
+      <span class="hint">= <strong id="principalWon">10,000,000</strong>원 · 세후 이자(15.4% 원천징수)를 행마다 계산합니다</span>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><div class="k">표시 상품</div><div class="v" id="statCount">-</div></div>
+    <div class="stat"><div class="k">최고 세후 금리</div><div class="v" id="statTop">-</div></div>
+    <div class="stat"><div class="k">1년물 최고(세전)</div><div class="v" id="stat1y">-</div></div>
+    <div class="stat"><div class="k">확인 불가 증권사</div><div class="v" id="statGap">-</div></div>
+  </div>
+
+  <section class="card tablecard">
+    <div class="tablehead">
+      <h2>금리 비교</h2>
+      <span class="count" id="rowCount">-</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>증권사</th>
+            <th>신용등급</th>
+            <th>유형</th>
+            <th>기간</th>
+            <th id="thRate">세전 금리</th>
+            <th id="thInterest">예상 세후 이자</th>
+            <th>가입 조건</th>
+            <th>중도해지</th>
+            <th>고시 기준일</th>
+            <th>출처</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <span><span class="status direct">직접 수집</span> 공식 페이지 자동 파싱</span>
+      <span><span class="status override">보완값</span> 공식 페이지에서 직접 확인해 파일로 보완</span>
+      <span><span class="status cache">직전 값</span> 수집 실패로 이전 값 유지</span>
+      <span><span class="status unavailable">확인 불가</span> 공식 확인 전</span>
+    </div>
+  </section>
+
+  <div class="note-box" id="noteBox">
+    <strong>읽는 법</strong>
+    <ul>
+      <li>발행어음은 예금자보호 대상이 아니며 발행 증권사 신용위험에 노출됩니다. 신용등급은 각 사 공식 표기입니다.</li>
+      <li>세후 금리·이자는 이자소득세 14% + 지방소득세 1.4%(총 15.4%) 원천징수 기준 단리 계산값입니다. 금융소득종합과세 대상자는 실제와 다릅니다.</li>
+      <li>적립식과 외화(USD) 상품은 일시납 원화 상품과 계산 방식이 달라 금액을 계산하지 않고 표기로 구분합니다.</li>
+      <li>확인 불가로 표시된 증권사는 공식 페이지가 해외 IP를 차단하거나 금리표를 앱에서만 고시해 자동 수집·확인이 안 되는 곳입니다.</li>
+    </ul>
+  </div>
+
+  <footer>
+    출처: 각 증권사 공식 발행어음 안내·수익률 페이지(2026-12-02 확인). 금리는 입금 시점 고시값이며 수시로 변동됩니다.
+    실제 가입 전 각 사 앱·영업점에서 최종 금리와 한도를 확인하세요. 이 보드는 투자 권유가 아닙니다.
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var TAX = 0.154;
+  var TERM_MONTHS = { "수시": 1, "1개월": 1, "3개월": 3, "6개월": 6, "9개월": 9, "1년": 12 };
+  var TYPE_ORDER = ["전체", "수시형/CMA", "수시형", "약정식", "적립식", "특판"];
+  var CURRENCIES = [["ALL", "전체"], ["KRW", "원화 KRW"], ["USD", "외화 USD"]];
+
+  var state = {
+    brokers: new Set(),
+    type: "전체",
+    currency: "ALL",
+    term: "전체",
+    basis: "gross",
+    sort: "rate-desc",
+    principalMan: 1000
+  };
+
+  var data = { items: [], brokers: {}, broker_order: [], term_order: [] };
+
+  function $(id) { return document.getElementById(id); }
+  function fmtPct(v) { return (v === null || v === undefined) ? "—" : v.toFixed(2) + "%"; }
+  function fmtWon(v) { return Math.round(v).toLocaleString("ko-KR") + "원"; }
+  function esc(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    window.clearTimeout(toast._timer);
+    toast._timer = window.setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+
+  function buildBrokerChips() {
+    var row = $("brokerRow");
+    row.querySelectorAll(".chip").forEach(function (n) { n.remove(); });
+    var all = document.createElement("button");
+    all.type = "button";
+    all.className = "chip";
+    all.dataset.broker = "__ALL__";
+    all.textContent = "전체 9곳";
+    all.setAttribute("aria-pressed", state.brokers.size === 0 ? "true" : "false");
+    row.appendChild(all);
+
+    data.broker_order.forEach(function (b) {
+      var meta = data.brokers[b] || {};
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.dataset.broker = b;
+      btn.setAttribute("aria-pressed", state.brokers.has(b) ? "true" : "false");
+      var gap = meta.status === "unavailable" || !meta.item_count ? " ⚠" : "";
+      btn.innerHTML = '<span class="dot"></span>' + esc(b) + gap;
+      row.appendChild(btn);
+    });
+
+    row.querySelectorAll(".chip").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var b = btn.dataset.broker;
+        if (b === "__ALL__") {
+          state.brokers.clear();
+        } else if (state.brokers.has(b)) {
+          state.brokers.delete(b);
+        } else {
+          state.brokers.add(b);
+        }
+        buildBrokerChips();
+        render();
+      });
+    });
+  }
+
+  function buildTypeChips() {
+    var row = $("typeRow");
+    row.innerHTML = "";
+    TYPE_ORDER.forEach(function (t) {
+      var present = t === "전체" || data.items.some(function (i) { return i.type === t; });
+      if (!present) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.textContent = t === "수시형/CMA" ? "수시·CMA" : t;
+      btn.setAttribute("aria-pressed", state.type === t ? "true" : "false");
+      btn.addEventListener("click", function () {
+        state.type = t;
+        buildTypeChips();
+        render();
+      });
+      row.appendChild(btn);
+    });
+  }
+
+  function buildCurrencyChips() {
+    var row = $("currencyRow");
+    row.innerHTML = "";
+    CURRENCIES.forEach(function (pair) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.textContent = pair[1];
+      btn.setAttribute("aria-pressed", state.currency === pair[0] ? "true" : "false");
+      btn.addEventListener("click", function () {
+        state.currency = pair[0];
+        buildCurrencyChips();
+        render();
+      });
+      row.appendChild(btn);
+    });
+  }
+
+  function buildTermChips() {
+    var row = $("termRow");
+    row.innerHTML = "";
+    var terms = ["전체"].concat(data.term_order || []);
+    terms.forEach(function (t) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.textContent = t;
+      btn.setAttribute("aria-pressed", state.term === t ? "true" : "false");
+      btn.addEventListener("click", function () {
+        state.term = t;
+        buildTermChips();
+        render();
+      });
+      row.appendChild(btn);
+    });
+  }
+
+  function monthsFor(term) {
+    return TERM_MONTHS[term] || 12;
+  }
+
+  function filteredItems() {
+    var out = data.items.filter(function (i) {
+      if (state.brokers.size && !state.brokers.has(i.broker)) return false;
+      if (state.type !== "전체") {
+        if (state.type === "수시형/CMA") {
+          if (i.type !== "수시형/CMA" && i.type !== "수시형") return false;
+        } else if (i.type !== state.type) return false;
+      }
+      if (state.currency !== "ALL" && i.currency !== state.currency) return false;
+      if (state.term !== "전체" && i.term !== state.term) return false;
+      return true;
+    });
+
+    var dir = state.sort === "rate-asc" ? 1 : -1;
+    out.sort(function (a, b) {
+      if (state.sort === "broker") {
+        var ai = data.broker_order.indexOf(a.broker), bi = data.broker_order.indexOf(b.broker);
+        if (ai !== bi) return ai - bi;
+        return (b.rate || -1) - (a.rate || -1);
+      }
+      if (state.sort === "term") {
+        var at = (data.term_order || []).indexOf(a.term), bt = (data.term_order || []).indexOf(b.term);
+        if (at !== bt) return at - bt;
+        return (b.rate || -1) - (a.rate || -1);
+      }
+      var ar = a.rate, br = b.rate;
+      if (ar === null && br === null) return 0;
+      if (ar === null) return 1;
+      if (br === null) return -1;
+      if (ar === br) return data.broker_order.indexOf(a.broker) - data.broker_order.indexOf(b.broker);
+      return (ar - br) * dir;
+    });
+    return out;
+  }
+
+  function interestFor(item) {
+    if (item.rate === null || item.rate === undefined) return null;
+    if (item.calc_basis === "installment") return { kind: "installment" };
+    if (item.calc_basis === "usd" || item.currency === "USD") return { kind: "usd" };
+    var principal = state.principalMan * 10000;
+    var netRate = item.rate * (1 - TAX) / 100;
+    var months = monthsFor(item.term);
+    return { kind: "krw", value: principal * netRate * (months / 12), months: months };
+  }
+
+  function renderStats(rows) {
+    $("statCount").textContent = rows.length + "건";
+    var rated = rows.filter(function (i) { return i.rate !== null && i.rate !== undefined; });
+    var top = rated.slice().sort(function (a, b) { return b.rate - a.rate; })[0];
+    $("statTop").innerHTML = top
+      ? (top.rate * (1 - TAX)).toFixed(2) + "% <small>" + esc(top.broker) + "</small>"
+      : "—";
+
+    var oneYear = data.items.filter(function (i) {
+      return i.currency === "KRW" && i.term === "1년" && i.rate !== null &&
+        (state.brokers.size === 0 || state.brokers.has(i.broker));
+    }).sort(function (a, b) { return b.rate - a.rate; })[0];
+    $("stat1y").innerHTML = oneYear
+      ? oneYear.rate.toFixed(2) + "% <small>" + esc(oneYear.broker) + (oneYear.type === "특판" ? " 특판" : "") + "</small>"
+      : "—";
+
+    var gaps = Object.keys(data.brokers).filter(function (b) {
+      var m = data.brokers[b];
+      return m.status === "unavailable" || (m.item_count === 0);
+    });
+    var nullOnly = data.broker_order.filter(function (b) {
+      var items = data.items.filter(function (i) { return i.broker === b; });
+      return items.length > 0 && items.every(function (i) { return i.rate === null; });
+    });
+    var gapList = Array.from(new Set(gaps.concat(nullOnly)));
+    $("statGap").innerHTML = gapList.length
+      ? gapList.length + "곳 <small>" + gapList.map(esc).join("·") + "</small>"
+      : "0곳";
+  }
+
+  function render() {
+    var rows = filteredItems();
+    var tbody = $("tbody");
+    tbody.innerHTML = "";
+    $("rowCount").textContent = rows.length + " / " + data.items.length + "건 표시";
+    $("thRate").textContent = state.basis === "net" ? "세후 금리 (15.4%)" : "세전 금리";
+
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="10" class="empty">조건에 맞는 상품이 없습니다. 필터를 바꿔 보세요.</td></tr>';
+      renderStats(rows);
+      return;
+    }
+
+    var frag = document.createDocumentFragment();
+    rows.forEach(function (i) {
+      var tr = document.createElement("tr");
+      var meta = data.brokers[i.broker] || {};
+      var gross = i.rate !== null && i.rate !== undefined;
+      var net = gross ? i.rate * (1 - TAX) : null;
+      var shownRate = state.basis === "net" ? net : i.rate;
+      var int = interestFor(i);
+
+      var rateCell;
+      if (!gross) {
+        rateCell = '<span class="rate na">확인 불가</span>';
+      } else {
+        rateCell = '<span class="rate ' + (state.basis === "net" ? "net" : "") + '">' + shownRate.toFixed(2) + '%</span>';
+      }
+
+      var intCell;
+      if (!gross) {
+        intCell = '<span class="interest" style="color:#94a3b8">—</span>';
+      } else if (int.kind === "installment") {
+        intCell = '<span class="interest" style="color:#94a3b8">적립식<small>월 납입 기준 별도</small></span>';
+      } else if (int.kind === "usd") {
+        intCell = '<span class="interest" style="color:#94a3b8">USD 상품<small>환율·통화 환산 별도</small></span>';
+      } else {
+        intCell = '<span class="interest">' + fmtWon(int.value) + '<small>세후 · ' + int.months + '개월 단리</small></span>';
+      }
+
+      var typeBadge = i.type === "특판" ? "special" : (i.type === "적립식" ? "inst" : "");
+      var statusLabel = meta.status === "direct" ? "직접 수집" :
+        meta.status === "override" ? "보완값" :
+        meta.status === "cache" ? "직전 값" : "확인 불가";
+      var statusClass = meta.status || "unavailable";
+      if (gross && meta.status === "cache") statusClass = "cache";
+
+      var noteHtml = i.note ? '<span class="note">' + esc(i.note) + "</span>" : "";
+      var ratingText = i.credit_rating ? esc(i.credit_rating) : '<span style="color:#94a3b8">미확인</span>';
+      var ratingTitle = i.credit_rating_source ? ' title="' + esc(i.credit_rating_source) + '"' : "";
+
+      tr.innerHTML =
+        '<td><span class="broker">' + esc(i.broker) + '</span><span class="grp">' + esc(i.broker_group || "-") + '</span></td>' +
+        '<td><span class="rating"' + ratingTitle + '>' + ratingText + '</span></td>' +
+        '<td><span class="badge ' + typeBadge + '">' + esc(i.type) + '</span>' +
+          (i.currency === "USD" ? ' <span class="badge usd">USD</span>' : "") + '</td>' +
+        '<td class="term">' + esc(i.term) + '<small>' + esc(i.term_detail || "") + '</small></td>' +
+        '<td>' + rateCell + '</td>' +
+        '<td>' + intCell + '</td>' +
+        '<td class="cond">' + esc(i.condition) + noteHtml + '</td>' +
+        '<td class="early">' + esc(i.early_redemption || "-") + '</td>' +
+        '<td class="asof">' + (i.as_of ? esc(i.as_of) : '<span style="color:#94a3b8">미고시</span>') +
+          '<span class="status ' + statusClass + '">' + statusLabel + '</span></td>' +
+        '<td class="src"><a href="' + esc(i.source_url) + '" target="_blank" rel="noopener noreferrer">공식 페이지</a></td>';
+      frag.appendChild(tr);
+    });
+    tbody.appendChild(frag);
+    renderStats(rows);
+  }
+
+  function renderHeader() {
+    $("updatedAt").textContent = data.updated_at || "-";
+    $("totalCount").textContent = data.count || data.items.length;
+    $("asOfRange").textContent = data.as_of_min && data.as_of_max
+      ? (data.as_of_min === data.as_of_max ? data.as_of_min : data.as_of_min + " ~ " + data.as_of_max)
+      : "-";
+  }
+
+  function copySummary() {
+    var rows = filteredItems();
+    var head = "발행어음 금리 비교 (" + (data.updated_at || "") + ", 세율 15.4%)";
+    var lines = rows.map(function (i) {
+      var rateText = i.rate === null || i.rate === undefined
+        ? "확인 불가"
+        : "세전 " + i.rate.toFixed(2) + "% / 세후 " + (i.rate * (1 - TAX)).toFixed(2) + "%";
+      var extra = i.calc_basis === "installment" ? " [적립식]" : (i.currency === "USD" ? " [USD]" : "");
+      return "- " + i.broker + " | " + i.type + " | " + i.term + "(" + (i.term_detail || "") + ") | " + rateText + extra +
+        " | " + (i.as_of || "기준일 미고시");
+    });
+    var text = head + "\n" + lines.join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast(rows.length + "건 요약을 복사했습니다");
+      }).catch(function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast("요약을 복사했습니다"); }
+    catch (e) { toast("복사에 실패했습니다"); }
+    document.body.removeChild(ta);
+  }
+
+  function bind() {
+    document.querySelectorAll("#basisSeg button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.basis = b.dataset.basis;
+        document.querySelectorAll("#basisSeg button").forEach(function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        render();
+      });
+    });
+
+    $("sortSelect").addEventListener("change", function (e) {
+      state.sort = e.target.value;
+      render();
+    });
+
+    $("principal").addEventListener("input", function (e) {
+      var v = Number(e.target.value);
+      state.principalMan = isNaN(v) || v < 0 ? 0 : v;
+      $("principalWon").textContent = Math.round(state.principalMan * 10000).toLocaleString("ko-KR");
+      render();
+    });
+
+    $("copyBtn").addEventListener("click", copySummary);
+    $("reloadBtn").addEventListener("click", function () { load(true); });
+  }
+
+  function load(isReload) {
+    var url = "data/rates.json" + (isReload ? "?t=" + Date.now() : "");
+    fetch(url, { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (json) {
+        data = {
+          items: Array.isArray(json.items) ? json.items : [],
+          brokers: json.brokers || {},
+          broker_order: Array.isArray(json.broker_order) && json.broker_order.length
+            ? json.broker_order
+            : Array.from(new Set((json.items || []).map(function (i) { return i.broker; }))),
+          term_order: Array.isArray(json.term_order) && json.term_order.length
+            ? json.term_order
+            : ["수시", "1개월", "3개월", "6개월", "9개월", "1년", "적립식(1년)"],
+          updated_at: json.updated_at,
+          count: json.count,
+          as_of_min: json.as_of_min,
+          as_of_max: json.as_of_max
+        };
+        state.brokers.clear();
+        buildBrokerChips();
+        buildTypeChips();
+        buildCurrencyChips();
+        buildTermChips();
+        renderHeader();
+        render();
+        if (isReload) toast("데이터를 다시 불러왔습니다");
+      })
+      .catch(function (err) {
+        $("tbody").innerHTML = '<tr><td colspan="10" class="empty">데이터를 불러오지 못했습니다 (' +
+          esc(err.message) + '). data/rates.json 경로와 배포 상태를 확인하세요.</td></tr>';
+      });
+  }
+
+  bind();
+  load(false);
+})();
+</script>
+</body>
+</html>
