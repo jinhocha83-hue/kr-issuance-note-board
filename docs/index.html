@@ -74,8 +74,9 @@
     padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap;
   }
   tbody td{padding:11px 12px; border-bottom:1px solid #eef2f7; font-size:12.8px; vertical-align:top}
+  tbody td:first-child{white-space:nowrap; min-width:112px}
   tbody tr:hover{background:#fafcff}
-  .broker{font-weight:800; font-size:13px; white-space:nowrap}
+  .broker{font-weight:800; font-size:13px; white-space:nowrap; display:inline-block}
   .broker .grp{display:inline-block; margin-left:6px; font-size:10px; font-weight:700; color:#64748b; background:var(--slate-weak); border-radius:4px; padding:1px 5px; vertical-align:middle}
   .rating{display:inline-block; font-size:11px; font-weight:700; color:#334155; background:#f1f5f9; border:1px solid #dbe3ee; border-radius:6px; padding:1px 6px}
   .badge{display:inline-block; font-size:11px; font-weight:700; border-radius:6px; padding:2px 7px; background:#eef2ff; color:#3730a3; white-space:nowrap}
@@ -89,7 +90,7 @@
   .rate.na{color:#94a3b8; font-weight:700; font-size:12.5px}
   .interest{font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums}
   .interest small{display:block; font-weight:500; color:var(--muted); font-size:11px}
-  .cond{font-size:12px; color:#334155; max-width:250px}
+  .cond{font-size:12px; color:#334155; min-width:230px; max-width:300px}
   .cond .note{display:block; color:var(--amber); font-size:11.5px; margin-top:3px}
   .early{font-size:11.5px; color:var(--muted); max-width:190px}
   .asof{white-space:nowrap; font-size:12px; color:#334155; font-variant-numeric:tabular-nums}
@@ -480,7 +481,10 @@
       } else if (int.kind === "usd") {
         intCell = '<span class="interest" style="color:#94a3b8">USD 상품<small>환율·통화 환산 별도</small></span>';
       } else {
-        intCell = '<span class="interest">' + fmtWon(int.value) + '<small>세후 · ' + int.months + '개월 단리</small></span>';
+        var basisLabel = item.type === "수시형" || item.type === "수시형/CMA"
+          ? "세후 · 1개월 예치 가정"
+          : "세후 · " + int.months + "개월 단리";
+        intCell = '<span class="interest">' + fmtWon(int.value) + '<small>' + basisLabel + '</small></span>';
       }
 
       var typeBadge = i.type === "특판" ? "special" : (i.type === "적립식" ? "inst" : "");

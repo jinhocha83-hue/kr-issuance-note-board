@@ -492,7 +492,11 @@ def fetch_hana() -> list[dict]:
                 term_raw=term,
                 term_detail=detail,
                 rate=rate_value,
-                condition="개인 · 최소 100만원 (적립형 월 10만~1,000만원)",
+                condition=(
+                    "개인 · 최소 100만원 (적립형 월 10만~1,000만원)"
+                    if type_ == "적립식"
+                    else "개인 · 최소 100만원"
+                ),
                 early_redemption=early,
                 as_of=as_of,
                 source_url=sub_url,
