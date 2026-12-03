@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03 07:56 KST",
+  "updated_at": "2026-12-03 12:05 KST",
   "checked_at": "2026-12-03",
   "tax_rate": 0.154,
   "count": 92,
@@ -11,7 +11,7 @@
       "status": "override",
       "label": "보완값(공식 확인)",
       "fetch_mode": "browser_override",
-      "message": "HTTP 403 (해외 IP 차단 또는 접근 거부): https://securities.koreainvestment.com/main/banking/product/TFBAK300000.jsp",
+      "message": "404 Client Error: Not Found for url: https://securities.koreainvestment.com/main/banking/product/TFBAK300000.jsp",
       "item_count": 11,
       "as_of": "2026-12-02"
     },
