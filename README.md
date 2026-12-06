@@ -27,7 +27,7 @@
 | NH투자증권 | `browser_override` | `m.nhsec.com` 발행어음 상세 | 금리표가 `commonTr.json`(H5264) AJAX 전용 → 보완값(2026-12-01 고시) |
 | KB증권 | `actions_direct` | `rate_manage.json`(kbaK***) | 원화·Step-up·적립식·외화 전부 |
 | 키움증권 | `browser_override` | kiwoom.com | 일반 금리표를 웹에 고시하지 않음(앱 전용) → 금리 미확인 표기 |
-| 신한투자증권 | `actions_direct` | 발행어음 가이드 | **공식 표 고시일이 2026-02-02로 오래됨** — 화면에 경고 표기 |
+| 신한투자증권 | `actions_direct` | 발행어음 가이드 `580304V01/data.do` | 본문 정적 HTML은 2026.02.02 기준 낡은 표라 페이지가 실제로 그리는 공식 JSON에서 수집(2026-11-30 기준) |
 | 하나증권 | `actions_direct` | `NS_010100_P1S1.cmd` | 원화 수시·약정·적립 (2026-11-27) |
 | 삼성증권 | `actions_direct` | 발행어음 이벤트 페이지 | **특판만 공개**(2~90일 5.5%, 91~180일 4.0%, 2026-11-18 기준) |
 | 메리츠증권 | `actions_direct` | `moumevent.com/issuednote` | **특판만 공개**(1년 5.9%, 2026-11-23 기준) |

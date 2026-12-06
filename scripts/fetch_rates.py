@@ -508,49 +508,83 @@ def fetch_hana() -> list[dict]:
     return items
 
 
+SHINHAN_TERM_BY_DAYS = {
+    "90": ("3개월", "90일"),
+    "180": ("6개월", "180일"),
+    "270": ("9개월", "270일"),
+    "365": ("1년", "365일"),
+}
+
+
 def fetch_shinhan() -> list[dict]:
+    """신한투자증권 발행어음 가이드(580304).
+
+    페이지 본문(정적 HTML)은 낡은 고시 표(2026.02.02 기준)를 담고 있어 화면 표값을 쓸 수 없다.
+    페이지가 실제로 그리는 값은 580304V01/data.do(공식 JSON)에서 오므로 여기서 읽는다.
+    """
     broker = "신한투자증권"
     page_url = "https://www.shinhansec.com/siw/wealth-management/bond-rp/580304/view.do"
-    html = http_get(page_url)
-    soup = BeautifulSoup(html, "html.parser")
-    text = soup.get_text(" ", strip=True)
+    api_url = "https://www.shinhansec.com/siw/wealth-management/bond-rp/580304V01/data.do"
 
-    m = re.search(r"(\d{4}\.\d{2}\.\d{2})\s*기준", text)
-    as_of = normalize_date(m.group(1)) if m else None
+    headers = dict(HEADERS)
+    headers.update(
+        {
+            "Referer": page_url,
+            "Accept": "application/json, text/javascript, */*; q=0.01",
+            "X-Requested-With": "XMLHttpRequest",
+            "Content-Type": "application/json;charset=UTF-8",
+        }
+    )
+    res = requests.post(api_url, headers=headers, json={}, timeout=25)
+    if res.status_code == 403:
+        raise CollectError(f"HTTP 403 (해외 IP 차단 또는 접근 거부): {api_url}")
+    res.raise_for_status()
+    try:
+        rows = (res.json().get("body") or {}).get("list01") or []
+    except ValueError as exc:
+        raise CollectError(f"신한투자증권 data.do JSON 파싱 실패: {exc}") from exc
+    if not rows:
+        raise CollectError("신한투자증권 data.do에 금리 행이 없음")
 
-    m = re.search(r"신한투자증권\((AA0?),\s*([0-9.]+),\s*([^)]+)\)", text)
-    rating = m.group(1) if m else "AA0"
-    rating_source = f"{m.group(3)} {normalize_date(m.group(2))}" if m else None
+    # 신용등급은 본문에서 읽는다(없으면 비워 둔다 — 추정하지 않음).
+    rating = None
+    rating_source = None
+    try:
+        text = BeautifulSoup(http_get(page_url), "html.parser").get_text(" ", strip=True)
+        m = re.search(r"신한투자증권\((AA0?),\s*([0-9.]+),\s*([^)]+)\)", text)
+        if m:
+            rating = m.group(1)
+            rating_source = f"{m.group(3)} {normalize_date(m.group(2))}"
+    except Exception:  # noqa: BLE001 - 등급은 부가정보라 수집 실패를 넘긴다
+        pass
 
-    table = None
-    for tb in soup.find_all("table"):
-        if "수시형" in tb.get_text(" ", strip=True) and "약정형" in tb.get_text(" ", strip=True):
-            table = tb
-            break
-    if table is None:
-        raise CollectError("신한투자증권 금리표를 찾지 못함")
-
-    trs = table.find_all("tr")
-    terms_row = [c.get_text(" ", strip=True) for c in trs[1].find_all(["th", "td"])]
-    person_row = None
-    for tr in trs[2:]:
-        cells = [c.get_text(" ", strip=True) for c in tr.find_all(["th", "td"])]
-        if cells and cells[0].startswith("개인"):
-            person_row = cells[1:]
-            break
-    if not person_row:
-        raise CollectError("신한투자증권 개인 금리 행을 찾지 못함")
+    # 표 기준일 = 각 상품 적용일자 중 최신(2026-11-30). 상품별 적용일자는 note에 남긴다.
+    applied = {}
+    for row in rows:
+        date = normalize_date(row.get("적용일자"))
+        if not date:
+            continue
+        key = "수시" if str(row.get("발행어음대분류코드")) == "1" else str(row.get("만기일수"))
+        applied[key] = date
+    page_as_of = max(applied.values()) if applied else None
+    if not page_as_of:
+        raise CollectError("신한투자증권 적용일자를 읽지 못함")
 
     items: list[dict] = []
-    if len(person_row) == len(terms_row) + 1:
-        columns = [("수시", "수시형", "수시형 (365일 운용)")]
-        columns += [(normalize_term(re.sub(r"\s+", " ", t).strip()), "약정식", t) for t in terms_row]
-    else:
-        columns = [(normalize_term(re.sub(r"\s+", " ", t).strip()), "약정식", t) for t in terms_row]
-
-    for (term, type_, detail), rate_value in zip(columns, person_row):
-        if not re.search(r"\d", rate_value):
+    for row in rows:
+        rate_value = to_float(row.get("발행어음개인약정이율"))
+        if not rate_value:
             continue
+        if str(row.get("발행어음대분류코드")) == "1":
+            term, type_, detail = "수시", "수시형", "수시형 (365일 운용)"
+            product_date = applied.get("수시")
+        else:
+            days = str(row.get("만기일수"))
+            if days not in SHINHAN_TERM_BY_DAYS:
+                continue
+            term, detail = SHINHAN_TERM_BY_DAYS[days]
+            type_ = "약정식"
+            product_date = applied.get(days)
         items.append(
             make_item(
                 broker,
@@ -560,17 +594,15 @@ def fetch_shinhan() -> list[dict]:
                 term_detail=detail,
                 rate=rate_value,
                 condition="개인 · 최소 100만원 (1원 단위)",
-                early_redemption=(
-                    "수시형은 약정이율과 동일 / 약정형은 약정이율의 50%"
-                ),
-                as_of=as_of,
+                early_redemption=("수시형은 약정이율과 동일 / 약정형은 약정이율의 50%"),
+                as_of=page_as_of,
                 source_url=page_url,
                 credit_rating=rating,
                 credit_rating_source=rating_source,
                 note=(
-                    "공식 페이지 고시 표가 오래됐다(2026.02.02 기준, 2026-12-03 재확인). 실제 적용 금리는 신한 SOL증권 앱에서 확인해야 한다."
-                    if as_of and as_of < "2026-06-01"
-                    else None
+                    f"공식 data.do(580304V01) 수집 · 상품 적용일자 {product_date}"
+                    if product_date
+                    else "공식 data.do(580304V01) 수집"
                 ),
             )
         )
