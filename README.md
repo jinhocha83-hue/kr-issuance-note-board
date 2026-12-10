@@ -83,13 +83,12 @@ python -m http.server 8000 -d docs # http://localhost:8000
 `fetch_rates.py` → `validate_data.py`를 실행하고, 바뀐 `data/rates.json`·`docs/data/rates.json`을 커밋합니다.
 수동 실행은 Actions 탭의 `Run workflow`.
 
-> Pickle의 GitHub 앱은 `workflows` 쓰기 권한이 없어 이 파일은 푸시되지 않습니다.
-> 저장소 웹 화면에서 `Add file → Create new file`로 `.github/workflows/daily_update.yml`을 직접 만들어 주세요.
+> `.github/workflows/daily_update.yml`이 저장소에 있으며 매일 09:30 KST에 자동 실행되고 있습니다. 워크플로우를 바꿀 때는 웹 화면의 파일 편집이나 로컬 push를 이용하세요.
 
 ## 알려진 한계
 
 - **한국투자증권**: 홈페이지가 "해외에서 이용하실 수 없습니다"로 해외 IP를 차단합니다. 국내 회선에서 확인한 값을
-  `official_overrides.json`에 넣어야 하며, 2026-12-02 기준으로는 공식 확인 전이라 금리를 비워 두었습니다.
+  `official_overrides.json`에 넣어 11건을 보완하고 있습니다(2026-12-02 고시 기준, 퍼스트 특판 포함). 신용등급은 공식 페이지에서 미확인 상태입니다.
 - **키움증권**: 일반 발행어음 금리를 웹에 고시하지 않아 앱(영웅문S#) 없이는 확인이 어렵습니다.
 - **신한투자증권**: 공식 가이드 표가 2026-02-02자로 멈춰 있어 실제 적용 금리와 차이가 있을 수 있습니다.
 - **삼성·메리츠**: 공개 페이지에는 특판만 있고 일반 수익률은 앱에서만 확인됩니다.
