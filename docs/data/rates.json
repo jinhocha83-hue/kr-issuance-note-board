@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19 10:32 KST",
-  "checked_at": "2026-12-19",
+  "updated_at": "2026-12-20 10:27 KST",
+  "checked_at": "2026-12-20",
   "tax_rate": 0.154,
   "count": 90,
   "rated_count": 85,
@@ -35,7 +35,7 @@
       "status": "cache",
       "label": "직전 값 유지",
       "fetch_mode": "cache",
-      "message": "HTTPSConnectionPool(host='www.kbsec.com', port=443): Max retries exceeded with url: /ndataweb/json/main/rate_manage.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kbsec.com', port=443) at 0x7f698433de10>, 'Connection to www.kbsec.com timed out. (connect timeout=25)'))",
+      "message": "HTTPSConnectionPool(host='www.kbsec.com', port=443): Max retries exceeded with url: /ndataweb/json/main/rate_manage.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kbsec.com', port=443) at 0x7f3987947a10>, 'Connection to www.kbsec.com timed out. (connect timeout=25)'))",
       "item_count": 23,
       "as_of": "2026-12-15"
     },
@@ -51,15 +51,15 @@
       "status": "override",
       "label": "보완값(공식 확인)",
       "fetch_mode": "browser_override",
-      "message": "신한투자증권 data.do JSON 파싱 실패: Expecting value: line 1 column 1 (char 0)",
+      "message": "HTTPSConnectionPool(host='www.shinhansec.com', port=443): Max retries exceeded with url: /siw/wealth-management/bond-rp/580304V01/data.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.shinhansec.com', port=443) at 0x7f3987947a10>, 'Connection to www.shinhansec.com timed out. (connect timeout=25)'))",
       "item_count": 5,
       "as_of": "2026-11-30"
     },
     "하나증권": {
-      "status": "direct",
-      "label": "직접 수집",
-      "fetch_mode": "actions_direct",
-      "message": null,
+      "status": "cache",
+      "label": "직전 값 유지",
+      "fetch_mode": "cache",
+      "message": "HTTPSConnectionPool(host='www.hanaw.com', port=443): Max retries exceeded with url: /main/finance/drownBill/NS_010100_P1S1.cmd (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.hanaw.com', port=443) at 0x7f3987955390>, 'Connection to www.hanaw.com timed out. (connect timeout=25)'))",
       "item_count": 7,
       "as_of": "2026-11-27"
     },
@@ -115,7 +115,7 @@
       "condition": "MOUM 최초 계좌 개설 신규 고객 · 1인 100만~300만원 · 총 100억원 한도",
       "early_redemption": "1~180일 매수시점 고시수익률의 20%, 181~364일 50%",
       "as_of": "2026-11-23",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://moumevent.com/issuednote",
       "calc_basis": "lump",
       "note": "가입기간 2026.11.23~한도 소진 시. 일반 수시·약정 수익률은 당사 홈페이지 발행어음 소개에 고시되며(해외 IP 차단으로 보완값 병합), 이 특판은 MOUM 이벤트 페이지 고시다.",
@@ -143,7 +143,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 4.315,
       "id": "NH투자증권-KRW-특판-1년-365일"
     },
@@ -166,7 +166,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 4.23,
       "id": "NH투자증권-KRW-특판-1년-365일"
     },
@@ -189,7 +189,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 4.061,
       "id": "NH투자증권-KRW-특판-6개월-181일"
     },
@@ -212,7 +212,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 3.976,
       "id": "한국투자증권-KRW-특판-1년-365일-퍼스트-발행어음-특판"
     },
@@ -235,7 +235,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 3.934,
       "id": "한국투자증권-KRW-적립식-적립식-1년-365일-정액적립식"
     },
@@ -258,9 +258,9 @@
       "calc_basis": "installment",
       "note": null,
       "id": "하나증권-KRW-적립식-적립식-1년-적립형-365일-월-10만-1-000만원",
-      "fetch_mode": "actions_direct",
-      "status": "direct",
-      "status_label": "직접 수집"
+      "fetch_mode": "cache",
+      "status": "cache",
+      "status_label": "직전 값 유지"
     },
     {
       "broker_group": "기존",
@@ -281,7 +281,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 3.807,
       "id": "한국투자증권-KRW-특판-6개월-181일-퍼스트-발행어음-특판"
     },
@@ -304,7 +304,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 3.68,
       "id": "NH투자증권-KRW-적립식-적립식-1년-365일-정액적립식"
     },
@@ -350,7 +350,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 3.553,
       "id": "NH투자증권-KRW-약정식-1년-271-364일"
     },
@@ -373,7 +373,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 3.553,
       "id": "NH투자증권-KRW-약정식-1년-365일"
     },
@@ -396,9 +396,9 @@
       "calc_basis": "lump",
       "note": null,
       "id": "하나증권-KRW-약정식-1년-365일",
-      "fetch_mode": "actions_direct",
-      "status": "direct",
-      "status_label": "직접 수집"
+      "fetch_mode": "cache",
+      "status": "cache",
+      "status_label": "직전 값 유지"
     },
     {
       "broker_group": "신규",
@@ -419,7 +419,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 3.553,
       "id": "메리츠증권-KRW-약정식-1년-271-364일"
     },
@@ -442,7 +442,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 3.553,
       "id": "메리츠증권-KRW-약정식-1년-365일"
     },
@@ -465,7 +465,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 3.511,
       "id": "한국투자증권-KRW-약정식-1년-271-364일"
     },
@@ -488,7 +488,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 3.511,
       "id": "한국투자증권-KRW-약정식-1년-365일"
     },
@@ -512,7 +512,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 3.511,
       "id": "신한투자증권-KRW-약정식-1년-365일"
     },
@@ -535,9 +535,9 @@
       "calc_basis": "lump",
       "note": null,
       "id": "하나증권-KRW-약정식-1년-271-364일",
-      "fetch_mode": "actions_direct",
-      "status": "direct",
-      "status_label": "직접 수집"
+      "fetch_mode": "cache",
+      "status": "cache",
+      "status_label": "직전 값 유지"
     },
     {
       "broker": "미래에셋증권",
@@ -553,7 +553,7 @@
       "condition": "개인",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "lump",
       "note": "공식 상품안내 API(a15.json)의 고시 기준일 값이다. 이후 금리 변경은 해당 페이지 갱신분이 반영된다.",
@@ -576,7 +576,7 @@
       "condition": "개인",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "lump",
       "note": "공식 상품안내 API(a15.json)의 고시 기준일 값이다. 이후 금리 변경은 해당 페이지 갱신분이 반영된다.",
@@ -599,7 +599,7 @@
       "condition": "법인",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "lump",
       "note": null,
@@ -622,7 +622,7 @@
       "condition": "법인",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "lump",
       "note": null,
@@ -650,7 +650,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 3.426,
       "id": "메리츠증권-KRW-약정식-9개월-181-270일"
     },
@@ -834,7 +834,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 3.342,
       "id": "한국투자증권-KRW-약정식-9개월-181-270일"
     },
@@ -852,7 +852,7 @@
       "condition": "법인",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "lump",
       "note": null,
@@ -875,7 +875,7 @@
       "condition": "개인 · 외화(USD)",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "usd",
       "note": null,
@@ -898,7 +898,7 @@
       "condition": "개인 · 외화(USD)",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "usd",
       "note": null,
@@ -921,7 +921,7 @@
       "condition": "개인",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "lump",
       "note": null,
@@ -944,7 +944,7 @@
       "condition": "개인 · 외화(USD)",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "usd",
       "note": null,
@@ -972,9 +972,9 @@
       "calc_basis": "lump",
       "note": null,
       "id": "하나증권-KRW-약정식-9개월-181-270일",
-      "fetch_mode": "actions_direct",
-      "status": "direct",
-      "status_label": "직접 수집"
+      "fetch_mode": "cache",
+      "status": "cache",
+      "status_label": "직전 값 유지"
     },
     {
       "broker": "NH투자증권",
@@ -995,7 +995,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 3.215,
       "id": "NH투자증권-KRW-약정식-9개월-181-270일"
     },
@@ -1174,7 +1174,7 @@
       "condition": "개인 · 외화(USD)",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "usd",
       "note": null,
@@ -1203,7 +1203,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 3.13,
       "id": "신한투자증권-KRW-약정식-9개월-270일"
     },
@@ -1226,7 +1226,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 3.046,
       "id": "한국투자증권-KRW-약정식-6개월-91-180일"
     },
@@ -1249,7 +1249,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 3.003,
       "id": "메리츠증권-KRW-약정식-6개월-91-180일"
     },
@@ -1273,7 +1273,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 2.961,
       "id": "신한투자증권-KRW-약정식-6개월-180일"
     },
@@ -1296,9 +1296,9 @@
       "calc_basis": "lump",
       "note": null,
       "id": "하나증권-KRW-약정식-6개월-91-180일",
-      "fetch_mode": "actions_direct",
-      "status": "direct",
-      "status_label": "직접 수집"
+      "fetch_mode": "cache",
+      "status": "cache",
+      "status_label": "직전 값 유지"
     },
     {
       "broker": "미래에셋증권",
@@ -1314,7 +1314,7 @@
       "condition": "법인",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "lump",
       "note": null,
@@ -1342,7 +1342,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 2.876,
       "id": "NH투자증권-KRW-약정식-6개월-91-180일"
     },
@@ -1360,7 +1360,7 @@
       "condition": "개인",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "lump",
       "note": null,
@@ -1481,7 +1481,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 2.665,
       "id": "신한투자증권-KRW-수시형-수시-수시형-365일-운용"
     },
@@ -1505,7 +1505,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 2.665,
       "id": "신한투자증권-KRW-약정식-3개월-90일"
     },
@@ -1528,7 +1528,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 2.623,
       "id": "한국투자증권-KRW-수시형-CMA-수시-1-365일-CMA-포함"
     },
@@ -1551,7 +1551,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 2.623,
       "id": "한국투자증권-KRW-약정식-1개월-7-30일"
     },
@@ -1574,7 +1574,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 2.623,
       "id": "한국투자증권-KRW-약정식-1개월-31-60일"
     },
@@ -1597,7 +1597,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 2.623,
       "id": "한국투자증권-KRW-약정식-3개월-61-90일"
     },
@@ -1620,9 +1620,9 @@
       "calc_basis": "lump",
       "note": null,
       "id": "하나증권-KRW-수시형-수시-1-365일-수시형",
-      "fetch_mode": "actions_direct",
-      "status": "direct",
-      "status_label": "직접 수집"
+      "fetch_mode": "cache",
+      "status": "cache",
+      "status_label": "직전 값 유지"
     },
     {
       "broker": "하나증권",
@@ -1643,9 +1643,9 @@
       "calc_basis": "lump",
       "note": null,
       "id": "하나증권-KRW-약정식-3개월-61-90일",
-      "fetch_mode": "actions_direct",
-      "status": "direct",
-      "status_label": "직접 수집"
+      "fetch_mode": "cache",
+      "status": "cache",
+      "status_label": "직전 값 유지"
     },
     {
       "broker": "NH투자증권",
@@ -1666,7 +1666,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 2.58,
       "id": "NH투자증권-KRW-수시형-CMA-수시-CMA-발행어음형-31일-자동재투자"
     },
@@ -1689,7 +1689,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 2.58,
       "id": "NH투자증권-KRW-약정식-1개월-2-60일"
     },
@@ -1712,7 +1712,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 2.58,
       "id": "NH투자증권-KRW-약정식-3개월-61-90일"
     },
@@ -1730,7 +1730,7 @@
       "condition": "법인",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "lump",
       "note": null,
@@ -1753,7 +1753,7 @@
       "condition": "법인",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "lump",
       "note": null,
@@ -1776,7 +1776,7 @@
       "condition": "법인",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "lump",
       "note": null,
@@ -1799,7 +1799,7 @@
       "condition": "법인",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "lump",
       "note": null,
@@ -1827,7 +1827,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 2.496,
       "id": "메리츠증권-KRW-약정식-1개월-31-60일"
     },
@@ -1850,7 +1850,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 2.496,
       "id": "메리츠증권-KRW-약정식-3개월-61-90일"
     },
@@ -1868,7 +1868,7 @@
       "condition": "개인",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "lump",
       "note": null,
@@ -1891,7 +1891,7 @@
       "condition": "개인",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "lump",
       "note": null,
@@ -1914,7 +1914,7 @@
       "condition": "개인",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "lump",
       "note": null,
@@ -1937,7 +1937,7 @@
       "condition": "개인",
       "early_redemption": "1~90일 약정수익률의 30%, 91~364일 50% (발행어음형 CMA·수시형은 패널티 없음)",
       "as_of": "2026-12-07",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "source_url": "https://securities.miraeasset.com/mw/mks/mks3001/r02.do",
       "calc_basis": "lump",
       "note": null,
@@ -2057,7 +2057,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": 2.326,
       "id": "메리츠증권-KRW-수시형-수시-365일-운용-수시입출금"
     },
@@ -2080,7 +2080,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": null,
       "id": "키움증권-KRW-수시형-CMA-수시-1-365일"
     },
@@ -2103,7 +2103,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": null,
       "id": "키움증권-KRW-약정식-1년-365일"
     },
@@ -2127,7 +2127,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": null,
       "id": "삼성증권-KRW-수시형-수시-1-365일"
     },
@@ -2151,7 +2151,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": null,
       "id": "삼성증권-KRW-약정식-1년-365일"
     },
@@ -2175,7 +2175,7 @@
       "fetch_mode": "browser_override",
       "status": "override",
       "status_label": "보완값(공식 확인)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-20",
       "after_tax_rate": null,
       "id": "삼성증권-KRW-적립식-적립식-1년-365일-정액적립식"
     }
